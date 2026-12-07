@@ -1,4 +1,3 @@
-
 import pygame
 import random
 
@@ -8,7 +7,27 @@ pygame.init()
 SCREEN_WIDTH = 1000
 SCREEN_HEIGHT = 850
 
-screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+# Detect laptop screen resolution
+display_info = pygame.display.Info()
+
+desktop_width = display_info.current_w
+desktop_height = display_info.current_h
+
+# Calculate a suitable window size
+scale = min(
+    1.0,
+    (desktop_width - 80) / SCREEN_WIDTH,
+    (desktop_height - 100) / SCREEN_HEIGHT
+)
+
+WINDOW_WIDTH = int(SCREEN_WIDTH * scale)
+WINDOW_HEIGHT = int(SCREEN_HEIGHT * scale)
+
+screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
+
+# Create original game surface
+game_surface = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+
 pygame.display.set_caption("Space Invaders")
 clock = pygame.time.Clock()
 
@@ -34,7 +53,7 @@ ALIEN_HEIGHT = 70
 
 # Barrier settings
 BLOCK_SIZE = 5
-DAMAGE_SIZE = 15
+DAMAGE_SIZE = 30
 BARRIER_Y = 680
 
 
@@ -70,7 +89,7 @@ class Barrier:
 
     def draw(self):
         for block in self.blocks:
-            pygame.draw.rect(screen, GREEN, block)
+            pygame.draw.rect(game_surface, GREEN, block)
 
 
 def reset_game():
@@ -116,7 +135,7 @@ def reset_game():
 
 def draw_centred(text, text_font, colour, y):
     image = text_font.render(text, True, colour)
-    screen.blit(
+    game_surface.blit(
         image,
         image.get_rect(center=(SCREEN_WIDTH // 2, y))
     )
@@ -165,7 +184,7 @@ while running:
         if keys[pygame.K_RIGHT]:
             player.x += PLAYER_SPEED
 
-        player.clamp_ip(screen.get_rect())
+        player.clamp_ip(game_surface.get_rect())
 
         # Player shooting
         if (
@@ -283,37 +302,37 @@ while running:
             won = True
 
     # Drawing
-    screen.fill(BLACK)
+    game_surface.fill(BLACK)
 
     # Draw aliens
     for alien in invaders:
-        screen.blit(
+        game_surface.blit(
             alien_images[alien["type"]],
             (alien["x"], alien["y"])
         )
 
     # Draw enemy bullets
     for bullet in enemy_bullets:
-        pygame.draw.rect(screen, WHITE, bullet)
+        pygame.draw.rect(game_surface, WHITE, bullet)
 
     # Draw player bullets
     for bullet in player_bullets:
-        pygame.draw.rect(screen, YELLOW, bullet)
+        pygame.draw.rect(game_surface, YELLOW, bullet)
 
     # Draw barriers
     for barrier in barriers:
         barrier.draw()
 
     # Draw player
-    pygame.draw.rect(screen, WHITE, player)
+    pygame.draw.rect(game_surface, WHITE, player)
 
     # Score and lives
-    screen.blit(
+    game_surface.blit(
         font.render(f"Score: {score}", True, WHITE),
         (10, 10)
     )
 
-    screen.blit(
+    game_surface.blit(
         font.render(f"Lives: {lives}", True, WHITE),
         (SCREEN_WIDTH - 110, 10)
     )
@@ -331,6 +350,15 @@ while running:
             WHITE,
             SCREEN_HEIGHT // 2 + 60
         )
+
+    # Scale game to laptop window
+    scaled_surface = pygame.transform.scale(
+        game_surface,
+        (WINDOW_WIDTH, WINDOW_HEIGHT)
+    )
+
+    screen.fill(BLACK)
+    screen.blit(scaled_surface, (0, 0))
 
     pygame.display.update()
 
