@@ -53,7 +53,7 @@ ALIEN_HEIGHT = 70
 
 # Barrier settings
 BLOCK_SIZE = 5
-DAMAGE_SIZE = 30
+DAMAGE_SIZE = 15
 BARRIER_Y = 680
 
 
