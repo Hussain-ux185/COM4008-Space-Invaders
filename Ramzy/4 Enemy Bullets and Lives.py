@@ -6,6 +6,7 @@ pygame.init()
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
 PLAYER_SPEED = 7
+START_LIVES = 3
 MAX_PLAYER_BULLETS = 5
 FIRE_DELAY = 250
 ALIEN_WIDTH = 80
@@ -26,6 +27,7 @@ player_bullets = []
 enemy_bullets = []
 last_player_shot = 0
 score = 0
+lives = START_LIVES
 
 # Enemy shooting timer (same idea as the alien system)
 last_enemy_shot = pygame.time.get_ticks()
@@ -74,7 +76,23 @@ while running:
         )
         last_enemy_shot = current_time
         next_enemy_shot = random.randint(500, 1500)
+        
+    # Enemy bullets: move down, hit the player
+    for bullet in enemy_bullets[:]:
+        bullet.y += 6
 
+        if bullet.top > SCREEN_HEIGHT:
+            enemy_bullets.remove(bullet)
+
+        elif bullet.colliderect(player):
+            lives -= 1
+
+            # Respawn the player in the middle
+            player.x = 375
+            player.y = 550
+
+            enemy_bullets.clear()
+            break
     # Player bullets: move up, hit aliens
     for bullet in player_bullets[:]:
         bullet.y -= 9
@@ -98,6 +116,7 @@ while running:
     for alien in invaders:
         pygame.draw.rect(screen, GREEN, (alien["x"], alien["y"], ALIEN_WIDTH, ALIEN_HEIGHT))
     screen.blit(font.render(f"Score: {score}", True, WHITE), (10, 10))
+    screen.blit(font.render(f"Lives: {lives}", True, WHITE), (SCREEN_WIDTH - 110, 10))
     pygame.display.update()
 
 pygame.quit()
