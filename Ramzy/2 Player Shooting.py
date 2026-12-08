@@ -16,7 +16,7 @@ WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 YELLOW = (255, 255, 0)
 
-player = pygame.Rect(475, 800, 50, 20)
+player = pygame.Rect(375, 550, 50, 20)
 player_bullets = []
 last_player_shot = 0
 
