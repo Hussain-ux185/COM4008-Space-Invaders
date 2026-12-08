@@ -2,8 +2,8 @@ import pygame
 
 pygame.init()
 
-SCREEN_WIDTH = 1000
-SCREEN_HEIGHT = 850
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 600
 PLAYER_SPEED = 7
 MAX_PLAYER_BULLETS = 5   # most bullets on screen at once
 FIRE_DELAY = 250         # milliseconds between shots
