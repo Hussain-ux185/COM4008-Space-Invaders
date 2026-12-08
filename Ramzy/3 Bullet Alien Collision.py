@@ -2,8 +2,8 @@ import pygame
 
 pygame.init()
 
-SCREEN_WIDTH = 1000
-SCREEN_HEIGHT = 850
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 600
 PLAYER_SPEED = 7
 MAX_PLAYER_BULLETS = 5
 FIRE_DELAY = 250
@@ -20,7 +20,7 @@ BLACK = (0, 0, 0)
 YELLOW = (255, 255, 0)
 GREEN = (0, 255, 0)
 
-player = pygame.Rect(475, 800, 50, 20)
+player = pygame.Rect(375, 550, 50, 20)
 player_bullets = []
 last_player_shot = 0
 score = 0
@@ -30,7 +30,7 @@ score = 0
 invaders = []
 for row in range(3):
     for column in range(8):
-        invaders.append({"x": 80 + column * 110, "y": 60 + row * 75, "type": row})
+        invaders.append({"x": 40 + column * 85, "y": 60 + row * 75, "type": row})
 
 running = True
 
