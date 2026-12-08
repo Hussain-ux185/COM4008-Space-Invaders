@@ -57,4 +57,47 @@ while running:
 
     if (
         keys[pygame.K_SPACE]
-        and len(player_bullets)
+        and len(player_bullets) < MAX_PLAYER_BULLETS
+        and current_time - last_player_shot > FIRE_DELAY
+    ):
+        player_bullets.append(
+            pygame.Rect(player.centerx - 2, player.top - 12, 5, 12)
+        )
+        last_player_shot = current_time
+
+    # Random alien picks a moment to fire at the player
+    if invaders and current_time - last_enemy_shot > next_enemy_shot:
+        alien = random.choice(invaders)
+        enemy_bullets.append(
+            pygame.Rect(alien["x"] + ALIEN_WIDTH // 2 - 2,
+                        alien["y"] + ALIEN_HEIGHT, 5, 12)
+        )
+        last_enemy_shot = current_time
+        next_enemy_shot = random.randint(500, 1500)
+
+    # Player bullets: move up, hit aliens
+    for bullet in player_bullets[:]:
+        bullet.y -= 9
+        if bullet.bottom < 0:
+            player_bullets.remove(bullet)
+            continue
+        for alien in invaders:
+            alien_rect = pygame.Rect(alien["x"], alien["y"], ALIEN_WIDTH, ALIEN_HEIGHT)
+            if bullet.colliderect(alien_rect):
+                invaders.remove(alien)
+                player_bullets.remove(bullet)
+                score += 10
+                break
+
+    screen.fill(BLACK)
+    pygame.draw.rect(screen, WHITE, player)
+    for bullet in player_bullets:
+        pygame.draw.rect(screen, YELLOW, bullet)
+    for bullet in enemy_bullets:
+        pygame.draw.rect(screen, WHITE, bullet)
+    for alien in invaders:
+        pygame.draw.rect(screen, GREEN, (alien["x"], alien["y"], ALIEN_WIDTH, ALIEN_HEIGHT))
+    screen.blit(font.render(f"Score: {score}", True, WHITE), (10, 10))
+    pygame.display.update()
+
+pygame.quit()
