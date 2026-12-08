@@ -47,7 +47,13 @@ This project is a recreation of the classic Space Invaders arcade game, develope
 
 Make sure all required game assets are included in the repository.
 
+
 ## Documentation
 
-For more information about the development process and individual contributions, visit the [GitHub Wiki](https://github.com/Hussain-ux185/COM4008-Space-Invaders/wiki).
+For more information about the development process, testing and individual contributions, visit the GitHub Wiki pages:
+
+- [Hussain – Alien System](https://github.com/Hussain-ux185/COM4008-Space-Invaders/wiki/Alien-System-%E2%80%93-Player-1-(Hussain))
+- [Ramzy – Combat and Collision System](https://github.com/Hussain-ux185/COM4008-Space-Invaders/wiki/Combat-and-Collision-System-%E2%80%90-Player-2-(Ramzy))
+- [Remi – Barrier System](https://github.com/Hussain-ux185/COM4008-Space-Invaders/wiki/Barrier-System-(-Oluremi-Banjoko))
+
 
