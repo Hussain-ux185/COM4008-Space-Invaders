@@ -14,7 +14,7 @@ WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 
 # The player is a rectangle: x, y, width, height
-player = pygame.Rect(475, 800, 50, 20)
+player = pygame.Rect(375, 550, 50, 20)
 
 running = True
 
