@@ -4,7 +4,6 @@ BLOCK_SIZE = 5
 DAMAGE_SIZE = 15
 BARRIER_Y = 480
 
-
 # The whole Barrier class:
 class Barrier:
     def __init__(self, x, y):
@@ -54,13 +53,11 @@ for bullet in player_bullets[:]:
         player_bullets.remove(bullet)
         continue
 
-
 # Enemy bullet loop
 for bullet in enemy_bullets[:]:
     if any(barrier.hit(bullet) for barrier in barriers):
         enemy_bullets.remove(bullet)
         continue
-
 
 
 # Drawing (inside your main game loop):
