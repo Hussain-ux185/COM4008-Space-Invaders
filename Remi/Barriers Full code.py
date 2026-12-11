@@ -54,8 +54,6 @@ for bullet in player_bullets[:]:
         player_bullets.remove(bullet)
         continue
 
-    # Keep your existing player bullet collision code here
-
 
 # Enemy bullet loop
 for bullet in enemy_bullets[:]:
