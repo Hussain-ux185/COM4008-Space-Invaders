@@ -37,15 +37,11 @@ class Barrier:
         for block in self.blocks:
             pygame.draw.rect(screen, GREEN, block)
 
-
 # Setup, inside reset_game():
 barriers = [
     Barrier(x, BARRIER_Y)
     for x in (96, 272, 448, 624)
 ]
-
-
-# Barrier hit checks for both bullet types:
 
 # Player bullet loop
 for bullet in player_bullets[:]:
@@ -58,7 +54,6 @@ for bullet in enemy_bullets[:]:
     if any(barrier.hit(bullet) for barrier in barriers):
         enemy_bullets.remove(bullet)
         continue
-
 
 # Drawing (inside your main game loop):
 for barrier in barriers:
