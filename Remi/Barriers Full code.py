@@ -61,7 +61,6 @@ for bullet in enemy_bullets[:]:
         enemy_bullets.remove(bullet)
         continue
 
-    # Keep your existing enemy bullet collision code here
 
 
 # Drawing (inside your main game loop):
